@@ -14,4 +14,4 @@ Estructura inicial del proyecto web con Django, configurada en español y zona h
 
 1. Clonar el repositorio:
    ```bash
-   git clone URL_DEL_REPOSITORIO
+   git clone [https://github.com/Sebarugiero1995/blog_django.git](https://github.com/Sebarugiero1995/blog_django.git)
