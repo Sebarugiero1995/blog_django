@@ -1,0 +1,25 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}Publicaciones | Blog Django{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>Publicaciones</h1>
+
+    {% if posts %}
+        {% for post in posts %}
+            <article class="post-item">
+                <h2>{{ post.titulo }}</h2>
+                <p class="post-meta">
+                    Autor: <strong>{{ post.autor }}</strong> |
+                    Estado: {{ post.get_estado_display }} |
+                    Fecha: {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+                </p>
+                <p>{{ post.contenido }}</p>
+            </article>
+        {% endfor %}
+    {% else %}
+        <p>No hay publicaciones publicadas por el momento.</p>
+    {% endif %}
+</section>
+{% endblock %}
