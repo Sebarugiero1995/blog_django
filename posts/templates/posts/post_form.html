@@ -1,0 +1,15 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{% if modo == 'editar' %}Editar post{% else %}Nuevo post{% endif %} | Blog Django{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{% if modo == 'editar' %}Editar publicación{% else %}Nueva publicación{% endif %}</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Guardar</button>
+        <a href="{% url 'posts:lista_posts' %}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

@@ -5,11 +5,15 @@
 {% block content %}
 <section class="card">
     <h1>Publicaciones</h1>
+    <p><a href="{% url 'posts:crear_post' %}">Nueva publicación</a></p>
 
     {% if posts %}
         {% for post in posts %}
             <article class="post-item">
-                <h2>{{ post.titulo }}</h2>
+                <h2><a href="{% url 'posts:detalle_post' post.pk %}">{{ post.titulo }}</a></h2>
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="max-width: 320px; height: auto;">
+                {% endif %}
                 <p class="post-meta">
                     Autor: <strong>{{ post.autor }}</strong> |
                     Estado: {{ post.get_estado_display }} |

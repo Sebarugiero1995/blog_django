@@ -1,0 +1,23 @@
+{% extends 'posts/base.html' %}
+
+{% block title %}{{ post.titulo }} | Blog Django{% endblock %}
+
+{% block content %}
+<section class="card">
+    <h1>{{ post.titulo }}</h1>
+    <p class="post-meta">
+        Autor: <strong>{{ post.autor }}</strong> |
+        Estado: {{ post.get_estado_display }} |
+        Fecha: {{ post.fecha_creacion|date:"d/m/Y H:i" }}
+    </p>
+    {% if post.imagen %}
+        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" style="max-width: 480px; height: auto;">
+    {% endif %}
+    <p>{{ post.contenido }}</p>
+    <p>
+        <a href="{% url 'posts:editar_post' post.pk %}">Editar</a> |
+        <a href="{% url 'posts:eliminar_post' post.pk %}">Eliminar</a> |
+        <a href="{% url 'posts:lista_posts' %}">Volver al listado</a>
+    </p>
+</section>
+{% endblock %}
